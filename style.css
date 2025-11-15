@@ -1,0 +1,164 @@
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Font yang lebih playful/imut */
+    background-color: #f7e6ef; /* Latar belakang pink sangat muda, hampir putih */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 25px; /* Lebih membulat */
+    /* Box shadow dengan warna pink lembut */
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.6); 
+    width: 380px;
+    text-align: center;
+    border: 5px solid #ffb6c1; /* Border pink muda yang tebal */
+    position: relative;
+    overflow: hidden; /* Penting untuk efek pita */
+}
+
+/* Dekorasi Pita di Sudut (Opsional: Hanya untuk visual tambahan) */
+.container::before {
+    content: '🎀';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 3em;
+    transform: rotate(15deg);
+}
+
+.character {
+    width: 80px; /* Sedikit lebih besar */
+    margin-bottom: 10px;
+    /* Efek bernapas ringan */
+    animation: bounce 2s infinite alternate; 
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+h2 {
+    color: #ff69b4; /* Pink cerah (Hello Kitty signature pink) */
+    margin-top: 0;
+    font-size: 2em;
+    text-shadow: 1px 1px 0 #fff; /* Tambah sedikit bayangan putih */
+}
+
+.input-group {
+    display: flex;
+    margin-bottom: 25px;
+    cursor: pointer;
+}
+
+#taskInput {
+    flex-grow: 1;
+    padding: 12px;
+    border: 2px solid #ffc0cb; /* Pink yang lebih cerah */
+    border-radius: 15px 0 0 15px; /* Sudut membulat di kiri */
+    font-size: 1em;
+    background-color: #fffafc;
+    cursor: pointer;
+}
+
+button {
+    padding: 12px 18px;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 0 15px 15px 0; /* Sudut membulat di kanan */
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #e55a9b;
+    transform: scale(1.05); /* Sedikit membesar saat di-hover */
+}
+
+/* Daftar Tugas */
+#taskList {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+#taskList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    margin-bottom: 8px;
+    background-color: #fff0f5; /* Background item pink pucat */
+    border-radius: 10px;
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+
+#taskList li:hover {
+    background-color: #ffe4e9; /* Warna lebih gelap saat di-hover */
+    cursor: pointer;
+}
+
+.task-text {
+    flex-grow: 1;
+    cursor: pointer;
+    padding-right: 10px;
+    color: #4b4b4b;
+    font-size: 1.1em;
+}
+
+/* Styling untuk Edit dan Hapus */
+.edit, .delete {
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+    text-shadow: none; /* Hapus text shadow bawaan h2 */
+}
+
+.edit {
+    color: white;
+    background-color: #87ceeb; /* Biru langit (kontras dengan pink) */
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.delete {
+    color: white;
+    background-color: #ff69b4; /* Pink */
+    cursor: pointer;
+}
+
+.edit:hover {
+    background-color: #6495ed;
+    cursor: pointer;
+}
+
+.delete:hover {
+    background-color: #d15197;
+    cursor: pointer;
+}
+
+/* Styling untuk tugas yang selesai */
+.completed {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+    color: #999;
+    font-style: italic;
+    cursor: pointer;
+}
